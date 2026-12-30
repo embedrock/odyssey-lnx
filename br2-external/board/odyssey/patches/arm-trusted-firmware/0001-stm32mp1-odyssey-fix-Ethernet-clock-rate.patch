@@ -1,0 +1,33 @@
+From 17259e2d3b39dfb6dd2a0e5ba3a57f9c7a3359e9 Mon Sep 17 00:00:00 2001
+From: EvgeniyGA <93276404+EvgeniyGA@users.noreply.github.com>
+Date: Wed, 30 Dec 2026 05:11:17 +0300
+Subject: [PATCH] stm32mp1: odyssey: fix Ethernet clock rate
+
+Configure PLL4_P to 125 MHz instead of 99 MHz to enable the Ethernet kernel clock and resolve the DMA reset timeout.
+
+Signed-off-by: EvgeniyGA <93276404+EvgeniyGA@users.noreply.github.com>
+---
+ fdts/stm32mp157c-odyssey-som.dtsi | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/fdts/stm32mp157c-odyssey-som.dtsi b/fdts/stm32mp157c-odyssey-som.dtsi
+index 6bed33968..3253b8ac6 100644
+--- a/fdts/stm32mp157c-odyssey-som.dtsi
++++ b/fdts/stm32mp157c-odyssey-som.dtsi
+@@ -294,11 +294,11 @@
+ 		frac = <0x1a04>;
+ 	};
+ 
+-	/* VCO = 594.0 MHz => P = 99, Q = 74, R = 74 */
++	/* VCO = 750.0 MHz => P = 125, Q = 75, R = 75 */
+ 	pll4: st,pll@3 {
+ 		compatible = "st,stm32mp1-pll";
+ 		reg = <3>;
+-		cfg = <3 98 5 7 7 PQR(1,1,1)>;
++		cfg = <3 124 5 9 9 PQR(1,1,1)>;
+ 	};
+ };
+ 
+-- 
+2.34.1
+
