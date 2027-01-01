@@ -1,27 +1,27 @@
-From f93accd53eb40679dec371777f382ce01b5b05f0 Mon Sep 17 00:00:00 2001
+From dae538f57f3350d238675e0b63929a55d91516ac Mon Sep 17 00:00:00 2001
 From: EvgeniyGA <93276404+EvgeniyGA@users.noreply.github.com>
-Date: Wed, 30 Dec 2026 05:39:47 +0300
+Date: Thu, 31 Dec 2026 19:49:45 +0300
 Subject: [PATCH] ARM: dts: stm32: odyssey: fix Ethernet PHY reset
 
 Move PHY reset to the MDIO bus node to ensure the PHY is reset before MDIO device discovery.
 
 Signed-off-by: EvgeniyGA <93276404+EvgeniyGA@users.noreply.github.com>
 ---
- arch/arm/boot/dts/stm32mp157c-odyssey.dts | 8 +++++---
+ arch/arm/boot/dts/st/stm32mp157c-odyssey.dts | 8 +++++---
  1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/arch/arm/boot/dts/stm32mp157c-odyssey.dts b/arch/arm/boot/dts/stm32mp157c-odyssey.dts
-index a7ffec8f1..eef9ceece 100644
---- a/arch/arm/boot/dts/stm32mp157c-odyssey.dts
-+++ b/arch/arm/boot/dts/stm32mp157c-odyssey.dts
-@@ -39,11 +39,13 @@ mdio0 {
+diff --git a/arch/arm/boot/dts/st/stm32mp157c-odyssey.dts b/arch/arm/boot/dts/st/stm32mp157c-odyssey.dts
+index a8b3f7a54..5b91b7ba7 100644
+--- a/arch/arm/boot/dts/st/stm32mp157c-odyssey.dts
++++ b/arch/arm/boot/dts/st/stm32mp157c-odyssey.dts
+@@ -45,11 +45,13 @@ mdio {
  		#address-cells = <1>;
  		#size-cells = <0>;
  		compatible = "snps,dwmac-mdio";
 +
 +		reset-gpios = <&gpiog 0 GPIO_ACTIVE_LOW>;
 +		reset-delay-us = <10000>;
-+		reset-post-delay-us = <100000>;
++	        reset-post-delay-us = <100000>;
 +
  		phy0: ethernet-phy@7 { /* KSZ9031RN */
  			reg = <7>;
